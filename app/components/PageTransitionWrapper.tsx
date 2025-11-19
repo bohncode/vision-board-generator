@@ -18,10 +18,9 @@ export default function PageTransitionWrapper({ children }: { children: React.Re
   if (isLoading) {
     return (
       <div className="fixed inset-0 z-[100] bg-obsidian flex items-center justify-center transition-opacity duration-500">
-        {/* Simple Futuristic Loading Animation: Neon Cyan Data Stream */}
         <div className="flex flex-col items-center">
           <div className="relative w-20 h-20">
-            {/* Outer ring spin (uses the custom 'spin-slow' animation defined in tailwind.config.js) */}
+            {/* Outer ring spin (requires custom keyframe in tailwind.config.js) */}
             <div className="absolute inset-0 w-full h-full border-4 border-neon-cyan/50 border-t-transparent rounded-full animate-spin-slow" />
             
             {/* Inner CPU Icon */}

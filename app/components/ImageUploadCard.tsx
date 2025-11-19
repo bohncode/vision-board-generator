@@ -32,7 +32,7 @@ export default function ImageUploadCard({
       }`}
     >
       {!preview ? (
-        // Empty State
+        // Empty State (Mobile Optimized)
         <label
           htmlFor={`upload-${id}`}
           className="flex flex-col items-center justify-center h-40 sm:h-48 cursor-pointer p-4 sm:p-6"
@@ -42,7 +42,6 @@ export default function ImageUploadCard({
               <Upload className="text-gray-400 group-hover:text-neon-cyan transition-colors" size={18} />
             </div>
             <span className="text-base sm:text-[17px] font-medium text-white text-center">{label}</span>
-            {/* ⬅️ CHANGE: Text updated from "Upload Node" to "Upload Image" */}
             <span className="text-xs sm:text-[13px] text-neon-cyan font-medium uppercase tracking-wider">
               Upload Image
             </span>

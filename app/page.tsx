@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, Sparkles, Image, Download, Brain, Layers, Zap } from 'lucide-react';
+import { ArrowRight, Sparkles, Image, Download, Brain, Layers } from 'lucide-react';
 
 export default function LandingPage() {
   return (
@@ -24,17 +24,20 @@ export default function LandingPage() {
       <div className="fixed inset-0 z-0 opacity-[0.03] pointer-events-none mix-blend-overlay"
            style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22 opacity=%221%22/%3E%3C/svg%3E")' }}
       />
+      
+      {/* ADDED: Subtle Neon Cyan Glow for Consistency */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[700px] bg-neon-cyan/5 blur-[150px] rounded-full pointer-events-none -z-10" />
 
       {/* --- HERO SECTION --- */}
       <section className="relative pt-32 pb-32 z-10">
         
-        {/* GEOMETRIC ANIMATION: The "Neuro-Core" Rings (CSS-based, NOT the Canvas animation) */}
+        {/* GEOMETRIC ANIMATION: The "Neuro-Core" Rings */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] md:w-[800px] md:h-[800px] pointer-events-none -z-10 opacity-40">
           {/* Ring 1: Slow Spin */}
           <div className="absolute inset-0 border border-white/5 rounded-full animate-[spin_60s_linear_infinite]" />
           {/* Ring 2: Medium Spin Reverse */}
           <div className="absolute inset-[15%] border border-neon-cyan/20 rounded-full border-dashed animate-[spin_40s_linear_infinite_reverse]" />
-          {/* Ring 3: Fast Spin */}
+          {/* Ring 3: Fast Spin (Uses the now-defined neon-purple) */}
           <div className="absolute inset-[30%] border border-neon-purple/20 rounded-full animate-[spin_20s_linear_infinite]" />
           {/* Core Glow */}
           <div className="absolute inset-[40%] bg-neon-cyan/10 blur-[50px] rounded-full animate-pulse" />
@@ -46,15 +49,15 @@ export default function LandingPage() {
           <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-12 animate-fade-in-up">
             <Sparkles size={14} className="text-neon-cyan" />
             <span className="text-xs font-medium tracking-[0.2em] text-gray-300 uppercase">
-              Science Based Vision Board
+              Neuro-Visual Programming
             </span>
           </div>
 
           {/* Headline */}
           <h1 className="text-6xl md:text-8xl font-serif font-medium mb-8 tracking-tight leading-[1] drop-shadow-2xl">
-            A vision board <br />
+            Your Perfect <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-200 to-gray-500 italic">
-              that works
+              Vision Board.
             </span>
           </h1>
 
@@ -69,7 +72,7 @@ export default function LandingPage() {
             className="group relative inline-flex items-center justify-center px-12 py-5 overflow-hidden rounded-sm transition-all duration-300 bg-white text-black hover:bg-neon-cyan"
           >
             <span className="relative text-[15px] font-bold tracking-widest uppercase z-10">
-              Start Vision Board
+              Create Yours
             </span>
             <ArrowRight size={18} className="relative ml-2 z-10 group-hover:translate-x-1 transition-transform" />
             
@@ -136,7 +139,7 @@ export default function LandingPage() {
                 <Brain className="text-gray-400" size={32} strokeWidth={1} />
               </div>
               <h2 className="text-3xl md:text-4xl font-serif text-white mb-6">
-                Reticular Activating System
+                The Science
               </h2>
               <p className="text-lg text-gray-400 font-light leading-relaxed max-w-2xl mx-auto">
                 Your brain filters 99% of sensory input. By intentionally directing your focus through visual repetition, you physically alter your neural pathways to spot opportunities that align with your goals.
@@ -171,9 +174,9 @@ export default function LandingPage() {
             <div className="flex flex-col md:flex-row items-center justify-center gap-6">
               <Link 
                 href="/create"
-                className="px-10 py-4 bg-white text-black font-bold tracking-widest uppercase hover:bg-gray-200 transition-colors rounded-sm"
+                className="px-10 py-4 bg-white text-black font-bold tracking-widest uppercase hover:bg-neon-cyan transition-colors rounded-sm"
               >
-                Begin Now
+                Create Yours 
               </Link>
               <span className="text-sm text-gray-500 font-mono uppercase tracking-widest">
                 No Account Required
@@ -186,7 +189,7 @@ export default function LandingPage() {
       {/* --- FOOTER --- */}
       <footer className="py-12 border-t border-white/5 bg-black">
         <div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6 text-xs font-mono text-gray-600">
-          <p>© 2025 Project Manifest</p>
+          <p>© 2025 PROJECT MANIFEST</p>
           <div className="flex items-center gap-6">
             <span className="hover:text-white transition-colors cursor-pointer">Privacy</span>
             <span className="hover:text-white transition-colors cursor-pointer">Terms</span>
@@ -196,7 +199,7 @@ export default function LandingPage() {
               rel="noopener noreferrer" 
               className="hover:text-neon-cyan transition-colors"
             >
-              built by ooboo labs
+              Built by ooboo labs
             </a>
           </div>
         </div>

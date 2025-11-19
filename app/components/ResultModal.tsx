@@ -10,7 +10,6 @@ export default function ResultModal({ imageUrl, onClose, onDownload }: ResultMod
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm transition-opacity duration-300">
       <div 
-        // Mobile optimization: Max width for desktop, but padding ensures good mobile fit.
         className="relative w-full max-w-sm md:max-w-lg p-6 bg-white/5 backdrop-blur-xl border border-neon-cyan/30 rounded-xl shadow-2xl max-h-[90vh] overflow-y-auto"
       >
         

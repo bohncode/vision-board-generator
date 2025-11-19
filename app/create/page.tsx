@@ -87,7 +87,7 @@ export default function CreatePage() {
     if (generatedImageUrl) {
         const link = document.createElement('a');
         link.href = generatedImageUrl;
-        link.download = `neuro-vision-2026-${Date.now()}.png`;
+        link.download = `vision-board-2026-${Date.now()}.png`;
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
@@ -124,33 +124,40 @@ export default function CreatePage() {
            style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22 opacity=%221%22/%3E%3C/svg%3E")' }}
       />
       
+      {/* Glow for consistency */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-neon-cyan/5 blur-[120px] rounded-full pointer-events-none" />
 
 
-      <div className="relative z-10 max-w-6xl mx-auto px-4 md:px-6 py-12 md:py-20"> {/* ⬅️ INCREASED VERTICAL PADDING */}
+      <div className="relative z-10 max-w-6xl mx-auto px-4 md:px-6 py-12 md:py-20">
         
         {/* Header Block with Back Link and Status Pod */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 md:gap-12 mb-16 md:mb-24 border-b border-white/10 pb-8"> {/* ⬅️ INCREASED SPACING & BETTER DIVIDER */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 md:gap-12 mb-16 md:mb-24 border-b border-white/10 pb-8">
           <div>
             <Link href="/" className="inline-flex items-center gap-2 text-xs font-mono text-gray-500 hover:text-neon-cyan transition-colors mb-4 uppercase tracking-widest">
               <ArrowLeft size={12} /> Return to Base
             </Link>
             
-            <h1 className="text-4xl md:text-6xl font-serif tracking-tighter leading-tight"> {/* ⬅️ SLIGHTLY LARGER TITLE ON DESKTOP */}
-              System <span className="text-neon-cyan/80">Configuration</span>
+            <h1 className="text-4xl md:text-6xl font-serif tracking-tighter leading-tight">
+              VisionBoard <span className="text-neon-cyan/80">Configuration</span>
             </h1>
-            <p className="text-base text-gray-400 max-w-lg mt-3 font-light leading-relaxed"> {/* ⬅️ IMPROVED TEXT COLOR/SIZE */}
-              Upload {MIN_IMAGES} to {MAX_IMAGES} images that make you feel heavy emotion towards your goal in the corresponding area of life.
+            <p className="text-base text-gray-400 max-w-lg mt-3 font-light leading-relaxed">
+              Upload {MIN_IMAGES} to {MAX_IMAGES} images which make you feel massive amounts of emotion. Make sure each image corresponds to the area of life selected.
             </p>
           </div>
           
-          {/* Progress / Status Pod */}
-          <div className="w-full md:w-72 bg-white/[0.08] backdrop-blur-md border-2 border-neon-cyan/20 rounded-xl p-5 shadow-2xl"> {/* ⬅️ ENHANCED STATUS POD DESIGN */}
+          {/* Progress / Status Pod (Mobile: Full Width, Desktop: Fixed Width) */}
+          <div className={`w-full md:w-72 bg-white/[0.08] backdrop-blur-md border-2 rounded-xl p-5 shadow-2xl transition-all duration-300 ${
+              isGenerating 
+                ? 'border-neon-cyan/50 animate-pulse' // Pulse during generation
+                : showResultModal 
+                  ? 'border-neon-cyan shadow-[0_0_20px_rgba(0,240,255,0.9)] animate-pulse-cyan' // Success Flash
+                  : 'border-neon-cyan/20' // Default state
+          }`}>
             <div className="flex justify-between items-center mb-3">
               <div className="flex items-center gap-2">
                 <Brain size={18} className="text-neon-cyan" />
-                <span className="text-sm font-semibold uppercase tracking-wider text-gray-200"> {/* ⬅️ IMPROVED TEXT COLOR */}
-                  R.A.S. Signal Strength
+                <span className="text-sm font-semibold uppercase tracking-wider text-gray-200">
+                  Images Uploaded
                 </span>
               </div>
               <span className="text-xl font-extrabold text-neon-cyan">
@@ -159,7 +166,7 @@ export default function CreatePage() {
             </div>
             
             {/* Neon Cyan Progress Bar */}
-            <div className="h-2 w-full bg-gray-900 rounded-full relative overflow-hidden"> {/* ⬅️ THICKER PROGRESS BAR */}
+            <div className="h-2 w-full bg-gray-900 rounded-full relative overflow-hidden">
               <div 
                 className="h-full bg-neon-cyan shadow-[0_0_15px_rgba(0,240,255,0.7)] transition-all duration-500 ease-out"
                 style={{ width: `${progressPercentage}%` }}
@@ -167,13 +174,13 @@ export default function CreatePage() {
             </div>
             
             <p className="text-xs text-gray-500 mt-3 font-mono text-right">
-              {isReadyToGenerate ? 'SYNTHESIS READY' : `AWAITING ${MIN_IMAGES - imageCount} MORE INPUTS`}
+              {isReadyToGenerate ? 'SYNTHESIS READY' : `AWAITING ${MIN_IMAGES - imageCount} MORE IMAGES`}
             </p>
           </div>
         </div>
 
         {/* Upload Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8 mb-40"> {/* ⬅️ INCREASED GRID SPACING AND BOTTOM MARGIN */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8 mb-40">
           {LIFE_AREAS.map((area) => {
             const image = getImageForArea(area.id);
             return (
